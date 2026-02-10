@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Payment Flow Demo - SoulNest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #e53e3e;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+            background: #f9fafb;
+            border-radius: 15px;
+            border-left: 5px solid #e53e3e;
+            transition: all 0.3s ease;
+        }
+
+        .flow-step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe4e6 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #fecdd3;
+        }
+
+        .feature-card h3 {
+            color: #e53e3e;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-card li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .demo-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .payment-method-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method-name {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>💳 SoulNest Payment Flow</h1>
+        <p class="subtitle">Complete Payment Gateway Integration with Multiple Payment Methods</p>
+
+        <div class="flow-diagram">
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">Select a Plan</div>
+                    <div class="step-description">
+                        User browses membership plans (Spark, Affinity, Eternal, Imperial) and clicks on their preferred
+                        plan button.
+                    </div>
+                </div>
+                <div class="step-icon">📋</div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">Payment Page</div>
+                    <div class="step-description">
+                        Redirected to payment.jsp with plan details. User sees order summary with GST breakdown and
+                        selects a payment method (UPI, Card, Net Banking, or Wallet).
+                    </div>
+                </div>
+                <div class="step-icon">💳</div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">Enter Payment Details</div>
+                    <div class="step-description">
+                        User fills in payment details based on selected method (UPI ID, card details, bank selection, or
+                        wallet choice).
+                    </div>
+                </div>
+                <div class="step-icon">📝</div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title">Process Payment</div>
+                    <div class="step-description">
+                        Click "Pay Now" → Redirected to process-payment.jsp → Payment processing simulation (2-3
+                        seconds) → Subscription created in database.
+                    </div>
+                </div>
+                <div class="step-icon">⏳</div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title">Success or Failure</div>
+                    <div class="step-description">
+                        Redirected to payment-success.jsp (with confetti animation!) or payment-failed.jsp (with retry
+                        options) based on the result.
+                    </div>
+                </div>
+                <div class="step-icon">✅</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin: 3rem 0 2rem 0; color: #1a1a1a;">Supported Payment Methods</h2>
+
+        <div class="payment-methods">
+            <div class="payment-method">
+                <div class="payment-method-icon">📱</div>
+                <div class="payment-method-name">UPI</div>
+            </div>
+            <div class="payment-method">
+                <div class="payment-method-icon">💳</div>
+                <div class="payment-method-name">Card</div>
+            </div>
+            <div class="payment-method">
+                <div class="payment-method-icon">🏦</div>
+                <div class="payment-method-name">Net Banking</div>
+            </div>
+            <div class="payment-method">
+                <div class="payment-method-icon">👛</div>
+                <div class="payment-method-name">Wallets</div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🎨 Beautiful Design</h3>
+                <ul>
+                    <li>Modern, professional UI</li>
+                    <li>Smooth animations</li>
+                    <li>Responsive layout</li>
+                    <li>Premium aesthetics</li>
+                    <li>Heart rain background</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔒 Secure & Reliable</h3>
+                <ul>
+                    <li>SSL encryption badge</li>
+                    <li>Session validation</li>
+                    <li>Secure redirects</li>
+                    <li>Transaction IDs</li>
+                    <li>Error handling</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>💰 Smart Pricing</h3>
+                <ul>
+                    <li>GST calculation (18%)</li>
+                    <li>Clear price breakdown</li>
+                    <li>Multiple plan options</li>
+                    <li>Duration flexibility</li>
+                    <li>Transparent billing</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>✨ User Experience</h3>
+                <ul>
+                    <li>One-click payment selection</li>
+                    <li>Auto-formatting inputs</li>
+                    <li>Real-time validation</li>
+                    <li>Success confetti animation</li>
+                    <li>Clear error messages</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>🚀 Ready to Test?</h2>
+            <p>Start your Tomcat server and navigate to the Membership page to try the complete payment flow!</p>
+            <a href="http://localhost:9000/SOULMATE_MATRIMONY/user/plans.jsp" class="demo-button">
+                Try Payment Flow →
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
